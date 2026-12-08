@@ -1,9 +1,14 @@
+import { Globe } from "lucide-react";
 import { useState } from "react";
 
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-const profiles = [{ label: "Github", url: "https://github.com/MeTerminator" }];
+const profiles = [
+  { label: "Github", url: "https://github.com/MeTerminator" },
+  { label: "QQ", url: "https://qm.qq.com/q/xyR9zhi0dW" },
+  { label: "bilibili", url: "https://space.bilibili.com/381828152" },
+];
 
 const sites = [
   { title: "Clipbox", url: "https://box.mett.top/" },
@@ -55,7 +60,6 @@ function ProfileImage({
           status !== "loaded" && "opacity-0",
         )}
         src={src}
-        crossOrigin="anonymous"
         alt=""
         width={size}
         height={size}
@@ -117,7 +121,7 @@ export function App() {
             aria-label="Personal links"
           >
             {profiles.map(({ label, url }) => (
-              <a className={textLink} key={url} href={url}>
+              <a className={textLink} key={url} href={url} target="_blank">
                 {label}
               </a>
             ))}
@@ -129,7 +133,9 @@ export function App() {
             <p>
               <strong>{getGreeting(today.getHours())}</strong>
             </p>
-            <p>Here’s to a day full of good energy!</p>
+            <p>
+              And welcome to <strong>MeTCloud</strong>. Have a nice day!
+            </p>
           </div>
 
           <section
@@ -146,14 +152,21 @@ export function App() {
               {sites.map(({ title, url }) => (
                 <li key={url}>
                   <a
-                    className={cn("group block rounded-[10px]", linkFocus)}
+                    className={cn("group block rounded-lg", linkFocus)}
                     href={url}
+                    target="_blank"
                   >
-                    <Card className="gap-1 rounded-[10px] px-4 py-3.5 shadow-none group-hover:bg-card-hover group-focus-visible:bg-card-hover">
-                      <span className="font-semibold">{title}</span>
-                      <span className="text-sm text-muted-foreground">
-                        {new URL(url).hostname}
-                      </span>
+                    <Card className="flex-row items-start gap-2.5 rounded-lg border-card-foreground/8 px-3.5 py-3.5 shadow-(--site-card-shadow) group-hover:bg-card-hover group-hover:shadow-(--site-card-hover-shadow) group-focus-visible:bg-card-hover group-focus-visible:shadow-(--site-card-hover-shadow) motion-safe:transition-[background-color,box-shadow] motion-safe:duration-150">
+                      <Globe
+                        aria-hidden="true"
+                        className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                      />
+                      <div className="grid min-w-0 gap-0.5">
+                        <span className="text-sm font-semibold">{title}</span>
+                        <span className="truncate text-xs text-muted-foreground">
+                          {new URL(url).hostname}
+                        </span>
+                      </div>
                     </Card>
                   </a>
                 </li>

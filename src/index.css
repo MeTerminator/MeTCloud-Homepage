@@ -12,6 +12,8 @@
   --link-underline: #737373;
   --focus-ring: #1d5bbf;
   --image-shimmer-highlight: #ffffffcc;
+  --site-card-shadow: 0 1px 2px #0000000d, 0 2px 5px #00000008;
+  --site-card-hover-shadow: 0 1px 2px #00000010, 0 3px 8px #0000000d;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,6 +27,8 @@
     --link-underline: #ffffff4d;
     --focus-ring: #91baff;
     --image-shimmer-highlight: #ffffff2e;
+    --site-card-shadow: 0 1px 2px #00000040, 0 2px 5px #00000026;
+    --site-card-hover-shadow: 0 1px 2px #0000004d, 0 3px 8px #00000040;
   }
 }
 
