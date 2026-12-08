@@ -1,6 +1,8 @@
 import { Globe } from "lucide-react";
 import { useState } from "react";
 
+import avatar from "@/assets/avatar.jpg";
+import metHomeIcon from "@/assets/met-home-icon.png";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
@@ -90,7 +92,7 @@ export function App() {
           <ProfileImage
             className="block w-fit rounded-full"
             imageClassName="object-cover"
-            src="https://met6.top/res/avatar_QQ3578235616.jpg"
+            src={avatar}
             size={112}
           />
           <h1 className="mt-4 font-bold">MeT</h1>
@@ -105,7 +107,7 @@ export function App() {
               <ProfileImage
                 className="relative -top-0.5 mr-2 inline-block rounded-sm align-middle"
                 imageClassName="object-contain"
-                src="https://met6.top/res/favicon.ico"
+                src={metHomeIcon}
                 size={16}
               />
               Met6.top
