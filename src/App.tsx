@@ -1,4 +1,5 @@
-import avatar from "@/assets/avatar.png";
+import { useState } from "react";
+
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +16,55 @@ const textLink = cn(
   "text-muted-foreground underline decoration-link-underline underline-offset-3 hover:text-foreground",
   linkFocus,
 );
+
+function getGreeting(hour: number) {
+  if (hour < 5 || hour >= 22) return "Hey, night owl!";
+  if (hour < 12) return "Good morning!";
+  if (hour < 18) return "Good afternoon!";
+  return "Good evening!";
+}
+
+function ProfileImage({
+  src,
+  size,
+  className,
+  imageClassName,
+}: {
+  src: string;
+  size: number;
+  className: string;
+  imageClassName: string;
+}) {
+  const [status, setStatus] = useState<"loading" | "loaded" | "failed">(
+    "loading",
+  );
+
+  return (
+    <span
+      className={cn(
+        "overflow-hidden",
+        status !== "loaded" && "bg-card-hover",
+        status === "loading" && "motion-safe:image-shimmer",
+        className,
+      )}
+    >
+      <img
+        className={cn(
+          "block aspect-square",
+          imageClassName,
+          status !== "loaded" && "opacity-0",
+        )}
+        src={src}
+        crossOrigin="anonymous"
+        alt=""
+        width={size}
+        height={size}
+        onLoad={() => setStatus("loaded")}
+        onError={() => setStatus("failed")}
+      />
+    </span>
+  );
+}
 
 export function App() {
   const today = new Date();
@@ -33,12 +83,11 @@ export function App() {
 
       <div className="grid grid-cols-1 gap-y-10 min-[681px]:grid-cols-[112px_minmax(0,1fr)] min-[681px]:gap-x-[clamp(32px,4.8vw,62px)]">
         <aside aria-label="Profile">
-          <img
-            className="block aspect-square rounded-full object-cover"
-            src={avatar}
-            alt=""
-            width="112"
-            height="112"
+          <ProfileImage
+            className="block w-fit rounded-full"
+            imageClassName="object-cover"
+            src="https://met6.top/res/avatar_QQ3578235616.jpg"
+            size={112}
           />
           <h1 className="mt-4 font-bold">MeT</h1>
           <h1 className="mt-4">
@@ -49,12 +98,11 @@ export function App() {
           </h1>
           <h1 className="mt-4">
             <a className={textLink} href="https://met6.top/" target="_blank">
-              <img
-                className="relative -top-0.5 mr-2 inline-block align-middle object-contain"
+              <ProfileImage
+                className="relative -top-0.5 mr-2 inline-block rounded-sm align-middle"
+                imageClassName="object-contain"
                 src="https://met6.top/res/favicon.ico"
-                alt=""
-                width="16"
-                height="16"
+                size={16}
               />
               Met6.top
             </a>
@@ -77,13 +125,11 @@ export function App() {
         </aside>
 
         <div className="min-[681px]:pt-10 lg:pr-4">
-          <div className="space-y-4">
+          <div className="space-y-2">
             <p>
-              <strong>Hello,</strong>
+              <strong>{getGreeting(today.getHours())}</strong>
             </p>
-            <p>
-              and welcome to <strong>MeTCloud</strong>.
-            </p>
+            <p>Here’s to a day full of good energy!</p>
           </div>
 
           <section

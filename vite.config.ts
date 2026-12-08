@@ -8,4 +8,16 @@ export default defineConfig({
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
+  build: {
+    rolldownOptions: {
+      input: {
+        index: fileURLToPath(new URL("./index.html", import.meta.url)),
+        "image-cache": fileURLToPath(new URL("./image-cache.ts", import.meta.url)),
+      },
+      output: {
+        entryFileNames: ({ name }) =>
+          name === "image-cache" ? "image-cache.js" : "assets/[name]-[hash].js",
+      },
+    },
+  },
 })
