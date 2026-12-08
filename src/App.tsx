@@ -32,7 +32,7 @@ export function App() {
       </div>
 
       <div className="grid grid-cols-1 gap-y-10 min-[681px]:grid-cols-[112px_minmax(0,1fr)] min-[681px]:gap-x-[clamp(32px,4.8vw,62px)]">
-        <aside aria-label="个人资料">
+        <aside aria-label="Profile">
           <img
             className="block aspect-square rounded-full object-cover"
             src={avatar}
@@ -66,7 +66,7 @@ export function App() {
 
           <nav
             className="mt-4 flex flex-wrap gap-x-4 gap-y-2 min-[681px]:mt-33 min-[681px]:grid min-[681px]:justify-items-start min-[681px]:gap-1.5"
-            aria-label="个人链接"
+            aria-label="Personal links"
           >
             {profiles.map(({ label, url }) => (
               <a className={textLink} key={url} href={url}>
